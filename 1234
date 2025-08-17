@@ -1,0 +1,70 @@
+repeat
+  task.wait()
+until gameIsLoaded()
+
+--=================================--
+--   Variables you can customize   --
+--=================================--
+
+local Hub = 'Utopia Hub'
+local Hub_Script_ID = '70c90ae4d4113527f898b0d79593828a'
+local Discord_Invite = 'httpsdiscord.ggzYq89UmXEj'
+local UI_Theme = 'Dark' -- Can be 'Dark', 'Light', 'Nord', 'Solarized' or 'Dracula'
+
+-- Ad-link settings
+local Linkvertise_Enabled = true
+local Linkvertise_Link = 'httpsads.luarmor.netget_keyfor=AR2_KEY-IgvcvJYXZHBx'
+
+local Lootlabs_Enabled = false
+local Lootlabs_Link = ''
+
+--=================================--
+--         Script Loader           --
+--=================================--
+
+
+
+-- Load UI Library
+local UI = loadstring(
+  gameHttpGet(
+      'httpsgithub.comdawid-scriptsFluentreleaseslatestdownloadmain.lua'
+  )
+)()
+
+-- Load Luarmor API
+local API = loadstring(
+  gameHttpGet('httpssdkAPI-public.luarmor.netlibrary.lua')
+)()
+
+-- Set the script ID directly since we are not checking for different places
+API.script_id = Hub_Script_ID
+
+-- Get necessary services and functions
+local Cloneref = cloneref or function(instance)
+  return instance
+end
+local Players = Cloneref(gameGetService('Players'))
+local HttpService = Cloneref(gameGetService('HttpService'))
+local Request = http_request or request or syn.request or http
+
+-- Function to show notifications
+local function notify(title, content, duration)
+  UINotify({ Title = title, Content = content, Duration = duration or 8 })
+end
+
+-- Create the main UI window
+local Window = UICreateWindow({
+  Title = Hub,
+  SubTitle = 'Loader',
+  TabWidth = 160,
+  Size = UDim2.fromOffset(580, 320),
+  Acrylic = false,
+  Theme = UI_Theme,
+  MinimizeKey = Enum.KeyCode.End,
+})
+
+-- Add the main tab
+local Tabs = { Main = WindowAddTab({ Title = 'Key', Icon = '' }) }
+
+
+-- Finalize UI setup
